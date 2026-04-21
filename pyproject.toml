@@ -1,0 +1,62 @@
+[project]
+name = "avalio-frontend"
+version = "0.1.0"
+description = "Flet desktop client for Avaliario"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["flet>=0.24.0", "httpx>=0.27.0"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.flet]
+org = "com.avalio"
+product = "Avaliario"
+copyright = "© 2026 Ran#"
+
+[tool.flet.splash]
+color = "#0d0d0d"
+dark_color = "#0d0d0d"
+web = true
+ios = true
+android = true
+
+exclude = [
+    ".venv",
+    ".git",
+    "tests",
+    "build",
+    ".pytest_cache",
+    ".ruff_cache",
+    "*.egg-info",
+    "uv.lock",
+    ".python-version",
+    ".env",
+    ".env.example",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "N", "W", "UP", "SIM"]
+ignore = ["N818"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+
+[dependency-groups]
+dev = [
+    "flet-cli>=0.24.0",
+    "flet-desktop>=0.24.0",
+    "pytest>=9.0.2",
+    "ruff>=0.15.7",
+]
